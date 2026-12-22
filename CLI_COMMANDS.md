@@ -419,19 +419,22 @@ Flags:
   * `--json`: Outputs the results of the command in JSON format.
 
 
-### calibre test create <url> [options]
+### calibre test create [url] [options]
 
-Run a Single Page Test against any public URL.
+Run a Single Page Test against any public URL, or an Interaction Test from a script of steps.
 
 Flags:
  
   * `--device`: Choose the emulated test device.,
   * `--location`: Choose the location for the test.,
   * `--connection`: Choose the emulated network connection speed.,
+  * `--script`: Run an Interaction Test by providing a path to a JSON file or a valid JSON array of steps. The URL is optional when the first step is navigate. (string),
+  * `--runs`: Set how many times to run an Interaction Test. Each run uses one test from your plan. (number),
+  * `--name`: Name an Interaction Test. (string),
   * `--webhookUrl`: Test result JSON will be sent to this URL using HTTP POST.,
   * `--webhookSecret`: Secret used to sign the webhook payload. Secret can be validated using `Calibre-HMAC-SHA256-Signature` HTTP header. See https://calibreapp.com/docs/integrations/webhooks#webhook-security-and-verification for more information.,
-  * `--private`: Make the results of a test private (only accessible by members of your Calibre organisation). (boolean),
-  * `--expiresAt`: Set a future UTC date time string (ISO8601). After this date, the test will be automatically deleted. (Min=24 hrs, Max=2 years) e.g.: 2025-12-31T23:59:59Z (Default: Expires 1 year from creation date.: `2027-05-07T10:11:50.149Z`) (string),
+  * `--private`: Make the results of a test private (only accessible by members of your Calibre organisation). Interaction Tests are private unless you pass --no-private. (boolean),
+  * `--expiresAt`: Set a future UTC date time string (ISO8601). After this date, the test will be automatically deleted. (Min=24 hrs, Max=2 years) e.g.: 2025-12-31T23:59:59Z (Default: Expires 1 year from creation date.: `2027-12-22T10:20:20.891Z`) (string),
   * `--cookie-jar`: Set cookies by specifying a path to a Netscape formatted cookie jar file.,
   * `--headers`: Set HTTP headers by providing a path to a JSON file or a valid JSON key-value pairs.,
   * `--blockedHosts`: Block hosts by providing a comma-separated list, a path to a JSON file, or a valid JSON array. Supports wildcards (e.g., "*.example.com").,
@@ -442,7 +445,7 @@ Flags:
 
 ### calibre test download-artifacts <uuid>
 
-Download the artifacts of a test to ./test-artifacts/<uuid>. Includes: lighthouse.json, render progress screenshots, render progress MP4 video, HAR file (request log) and all other metrics and data available through the Calibre interface.
+Download the artifacts of a Single Page Test to ./test-artifacts/<uuid>. Includes: lighthouse.json, render progress screenshots, render progress MP4 video, HAR file (request log) and all other metrics and data available through the Calibre interface.
 
 Flags:
  
@@ -460,7 +463,7 @@ Flags:
 
 ### calibre test show <uuid>
 
-See the results of a Single Page Test (also as outputted by the test create command).
+See the results of a Single Page Test or Interaction Test (also as outputted by the test create command).
 
 Flags:
  

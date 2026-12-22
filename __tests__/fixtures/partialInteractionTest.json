@@ -1,0 +1,408 @@
+{
+  "data": {
+    "createInteractionTest": {
+      "uuid": "b1f7c0de-0000-4000-8000-000000000001",
+      "name": "Open menu",
+      "url": "https://example.com/",
+      "status": "scheduled"
+    },
+    "organisation": {
+      "singlePageTest": null,
+      "interactionTest": {
+        "steps": [
+          {
+            "action": "navigate",
+            "name": "Home",
+            "measure": true,
+            "timeout": null,
+            "url": "https://example.com/",
+            "selector": null,
+            "value": null,
+            "secret": null,
+            "key": null,
+            "modifiers": null,
+            "waitFor": null,
+            "condition": null,
+            "seconds": null
+          },
+          {
+            "action": "click",
+            "name": "Open menu",
+            "measure": true,
+            "timeout": null,
+            "url": null,
+            "selector": "#menu",
+            "value": null,
+            "secret": null,
+            "key": null,
+            "modifiers": null,
+            "waitFor": null,
+            "condition": null,
+            "seconds": null
+          },
+          {
+            "action": "fill",
+            "name": "Email",
+            "measure": true,
+            "timeout": null,
+            "url": null,
+            "selector": "#email",
+            "value": null,
+            "secret": true,
+            "key": null,
+            "modifiers": null,
+            "waitFor": null,
+            "condition": null,
+            "seconds": null
+          }
+        ],
+        "uuid": "b1f7c0de-0000-4000-8000-000000000001",
+        "name": "Open menu",
+        "url": "https://example.com/",
+        "isPrivate": false,
+        "createdAt": "2026-12-22T00:00:00Z",
+        "device": {
+          "title": "Chrome Desktop"
+        },
+        "connection": null,
+        "location": {
+          "name": "Sydney, Australia",
+          "emoji": "🇦🇺"
+        },
+        "status": "completed",
+        "metrics": [
+          {
+            "index": 0,
+            "action": "navigate",
+            "name": "Home",
+            "metrics": [
+              {
+                "name": "largest_contentful_paint",
+                "median": 1200.5,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 1200.5
+                  },
+                  {
+                    "runUuid": "run-2",
+                    "value": 1400
+                  },
+                  {
+                    "runUuid": "run-3",
+                    "value": 1100
+                  }
+                ]
+              },
+              {
+                "name": "cumulative-layout-shift",
+                "median": 123.4,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 123.4
+                  },
+                  {
+                    "runUuid": "run-2",
+                    "value": 123.4
+                  },
+                  {
+                    "runUuid": "run-3",
+                    "value": 123.4
+                  }
+                ]
+              },
+              {
+                "name": "total-blocking-time",
+                "median": 0,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 0
+                  },
+                  {
+                    "runUuid": "run-2",
+                    "value": 0
+                  },
+                  {
+                    "runUuid": "run-3",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "action": "click",
+            "name": "Open menu",
+            "metrics": [
+              {
+                "name": "inp",
+                "median": 56,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 40
+                  },
+                  {
+                    "runUuid": "run-2",
+                    "value": null
+                  },
+                  {
+                    "runUuid": "run-3",
+                    "value": 56
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "runs": [
+          {
+            "uuid": "run-1",
+            "status": "completed",
+            "videoURL": null,
+            "harURL": null,
+            "error": null,
+            "steps": [
+              {
+                "index": 0,
+                "action": "navigate",
+                "name": "Home",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 0,
+                "endTime": 800,
+                "error": null,
+                "measurementError": null,
+                "metrics": [
+                  {
+                    "name": "largest_contentful_paint",
+                    "value": 1200.5
+                  },
+                  {
+                    "name": "cumulative-layout-shift",
+                    "value": 123.4
+                  },
+                  {
+                    "name": "total-blocking-time",
+                    "value": 0
+                  }
+                ],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-0.webp",
+                "lighthouseURL": "https://assets.example.com/step-0.json"
+              },
+              {
+                "index": 1,
+                "action": "click",
+                "name": "Open menu",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 1000,
+                "endTime": 1800,
+                "error": null,
+                "measurementError": null,
+                "metrics": [
+                  {
+                    "name": "inp",
+                    "value": 40
+                  }
+                ],
+                "interaction": {
+                  "target": "button#menu",
+                  "inputDelay": 1,
+                  "processingDuration": 30,
+                  "presentationDelay": 9
+                },
+                "screenshotURL": "https://assets.example.com/step-1.webp",
+                "lighthouseURL": "https://assets.example.com/step-1.json"
+              },
+              {
+                "index": 2,
+                "action": "fill",
+                "name": "Email",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 2000,
+                "endTime": 2800,
+                "error": null,
+                "measurementError": {
+                  "code": "STEP_NOT_MEASURED",
+                  "message": "No interaction was recorded for this step"
+                },
+                "metrics": [],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-2.webp",
+                "lighthouseURL": null
+              }
+            ]
+          },
+          {
+            "uuid": "run-2",
+            "status": "errored",
+            "videoURL": null,
+            "harURL": null,
+            "error": {
+              "code": "SCRIPT_STEP_FAILED",
+              "message": "Step 2 (click \"#menu\") failed: timed out after 10000ms"
+            },
+            "steps": [
+              {
+                "index": 0,
+                "action": "navigate",
+                "name": "Home",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 0,
+                "endTime": 800,
+                "error": null,
+                "measurementError": null,
+                "metrics": [
+                  {
+                    "name": "largest_contentful_paint",
+                    "value": 1400
+                  },
+                  {
+                    "name": "cumulative-layout-shift",
+                    "value": 123.4
+                  },
+                  {
+                    "name": "total-blocking-time",
+                    "value": 0
+                  }
+                ],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-0.webp",
+                "lighthouseURL": "https://assets.example.com/step-0.json"
+              },
+              {
+                "index": 1,
+                "action": "click",
+                "name": "Open menu",
+                "url": "https://example.com/",
+                "status": "failed",
+                "measured": true,
+                "startTime": 1000,
+                "endTime": 1800,
+                "error": {
+                  "code": "SCRIPT_STEP_FAILED",
+                  "message": "Step 2 (click \"#menu\") failed: timed out after 10000ms"
+                },
+                "measurementError": null,
+                "metrics": [],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-1.webp",
+                "lighthouseURL": null
+              },
+              {
+                "index": 2,
+                "action": "fill",
+                "name": "Email",
+                "url": null,
+                "status": "skipped",
+                "measured": true,
+                "startTime": null,
+                "endTime": null,
+                "error": null,
+                "measurementError": null,
+                "metrics": [],
+                "interaction": null,
+                "screenshotURL": null,
+                "lighthouseURL": null
+              }
+            ]
+          },
+          {
+            "uuid": "run-3",
+            "status": "completed",
+            "videoURL": null,
+            "harURL": null,
+            "error": null,
+            "steps": [
+              {
+                "index": 0,
+                "action": "navigate",
+                "name": "Home",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 0,
+                "endTime": 800,
+                "error": null,
+                "measurementError": null,
+                "metrics": [
+                  {
+                    "name": "largest_contentful_paint",
+                    "value": 1100
+                  },
+                  {
+                    "name": "cumulative-layout-shift",
+                    "value": 123.4
+                  },
+                  {
+                    "name": "total-blocking-time",
+                    "value": 0
+                  }
+                ],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-0.webp",
+                "lighthouseURL": "https://assets.example.com/step-0.json"
+              },
+              {
+                "index": 1,
+                "action": "click",
+                "name": "Open menu",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 1000,
+                "endTime": 1800,
+                "error": null,
+                "measurementError": null,
+                "metrics": [
+                  {
+                    "name": "inp",
+                    "value": 56
+                  }
+                ],
+                "interaction": {
+                  "target": "button#menu",
+                  "inputDelay": 1,
+                  "processingDuration": 46,
+                  "presentationDelay": 9
+                },
+                "screenshotURL": "https://assets.example.com/step-1.webp",
+                "lighthouseURL": "https://assets.example.com/step-1.json"
+              },
+              {
+                "index": 2,
+                "action": "fill",
+                "name": "Email",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 2000,
+                "endTime": 2800,
+                "error": null,
+                "measurementError": {
+                  "code": "STEP_NOT_MEASURED",
+                  "message": "No interaction was recorded for this step"
+                },
+                "metrics": [],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-2.webp",
+                "lighthouseURL": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

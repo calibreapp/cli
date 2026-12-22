@@ -1,3 +1,19 @@
+# 7.1.0 (Unreleased)
+
+## 🚩 Commands and flags
+
+- Adds `--script` flag to `calibre test create` to run an Interaction Test from a JSON file or a JSON array of steps. The URL is optional when the first step is `navigate`.
+- Adds `--runs` and `--name` flags to `calibre test create` for Interaction Tests.
+- `calibre test show` displays the results of Interaction Tests.
+
+## 🛠 Core
+
+- Adds `InteractionTest` to the Node.js API, with `create`, `getList`, `getTestByUuid` and `waitForTest`.
+
+## 📖 Documentation
+
+- Adds an example script (`examples/interaction-test.json`) with Bash (`examples/bash/create-interaction-test.sh`) and Node.js (`examples/nodejs/create-interaction-test.js`) examples.
+
 # 7.0.0 (2026-05-07)
 
 ## ⚠️ Major release with breaking changes

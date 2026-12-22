@@ -1,0 +1,122 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`test create with script rejects test create --location=Sydney --script='[{"action":"click","selector":"#menu","measure":false}]' 1`] = `"Please enter a URL, or start the script with a navigate step"`;
+
+exports[`test create with script rejects test create --location=Sydney --script='{"action":"click"}' 1`] = `"Please enter a valid \`script\`: a path to a JSON file or a JSON array of steps"`;
+
+exports[`test create with script rejects test create --location=Sydney --script=examples/interaction-test.json --runs=lots 1`] = `"Please enter a valid number of \`runs\`"`;
+
+exports[`test create with script rejects test create --location=Sydney --script=examples/interaction-test.json --webhookSecret=secret 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Interaction Tests"`;
+
+exports[`test create with script rejects test create --location=Sydney --script=examples/interaction-test.json --webhookUrl=https://example.com 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Interaction Tests"`;
+
+exports[`test create with script rejects test create --location=Sydney --script=missing.json 1`] = `"Please enter a valid \`script\`: a path to a JSON file or a JSON array of steps"`;
+
+exports[`test create with script rejects test create --location=Sydney 1`] = `"Please enter a valid URL"`;
+
+exports[`test create with script rejects test create https://example.com --location=Sydney --name=Home 1`] = `"\`name\` and \`runs\` can only be used with \`script\`"`;
+
+exports[`test create with script rejects test create https://example.com --location=Sydney --runs=3 1`] = `"\`name\` and \`runs\` can only be used with \`script\`"`;
+
+exports[`test create with script returns Markdown 1`] = `
+"## Open menu
+
+| Test Status | Test Location | Device Emulation | Connection Speed |
+| -- | -- | -- | -- |
+| ✅ Completed | 🇦🇺 Sydney, Australia | Chrome Desktop | Not Throttled |
+
+### Metrics
+
+| Step | Metric | Value |
+| -- | -- | -- |
+| 1. Home | Largest Contentful Paint | 1.20 sec |
+| 1. Home | Cumulative Layout Shift | 0.123 |
+| 1. Home | Total Blocking Time | 0 ms |
+| 2. Open menu | Interaction to Next Paint | 40 ms |
+
+### Steps
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ✅ Success | button#menu, 1 ms input delay, 30 ms processing, 9 ms presentation delay |
+| 3. Email | fill | ✅ Success | No interaction was recorded for this step |"
+`;
+
+exports[`test create with script schedules a script from a file without a URL 1`] = `"View the results by running \`calibre test show b1f7c0de-0000-4000-8000-000000000001\`"`;
+
+exports[`test create with script shows the failed step 1`] = `
+"## Open menu
+
+[90m┌─────────────[39m[90m┬──────────────────────[39m[90m┬──────────────────[39m[90m┬──────────────────┐[39m
+[90m│[39m[1m Test Status [22m[90m│[39m[1m Test Location        [22m[90m│[39m[1m Device Emulation [22m[90m│[39m[1m Connection Speed [22m[90m│[39m
+[90m├─────────────[39m[90m┼──────────────────────[39m[90m┼──────────────────[39m[90m┼──────────────────┤[39m
+[90m│[39m ❌ Errored  [90m│[39m 🇦🇺 Sydney, Australia [90m│[39m Chrome Desktop   [90m│[39m Not Throttled    [90m│[39m
+[90m└─────────────[39m[90m┴──────────────────────[39m[90m┴──────────────────[39m[90m┴──────────────────┘[39m
+
+### Metrics
+
+[90m┌─────────[39m[90m┬──────────────────────────[39m[90m┬──────────┐[39m
+[90m│[39m[1m Step    [22m[90m│[39m[1m Metric                   [22m[90m│[39m[1m Value    [22m[90m│[39m
+[90m├─────────[39m[90m┼──────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home [90m│[39m Largest Contentful Paint [90m│[39m 1.40 sec [90m│[39m
+[90m├─────────[39m[90m┼──────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home [90m│[39m Cumulative Layout Shift  [90m│[39m 0.123    [90m│[39m
+[90m├─────────[39m[90m┼──────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home [90m│[39m Total Blocking Time      [90m│[39m 0 ms     [90m│[39m
+[90m└─────────[39m[90m┴──────────────────────────[39m[90m┴──────────┘[39m
+
+### Steps
+
+❌ Step 2 (click "#menu") failed: timed out after 10000ms
+
+[90m┌──────────────[39m[90m┬──────────[39m[90m┬────────────[39m[90m┬────────────────────────────────────────────────────────┐[39m
+[90m│[39m[1m Step         [22m[90m│[39m[1m Action   [22m[90m│[39m[1m Status     [22m[90m│[39m[1m Details                                                [22m[90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼────────────────────────────────────────────────────────┤[39m
+[90m│[39m 1. Home      [90m│[39m navigate [90m│[39m ✅ Success [90m│[39m                                                        [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼────────────────────────────────────────────────────────┤[39m
+[90m│[39m 2. Open menu [90m│[39m click    [90m│[39m ❌ Failed  [90m│[39m Step 2 (click "#menu") failed: timed out after 10000ms [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼────────────────────────────────────────────────────────┤[39m
+[90m│[39m 3. Email     [90m│[39m fill     [90m│[39m ➖ Skipped [90m│[39m                                                        [90m│[39m
+[90m└──────────────[39m[90m┴──────────[39m[90m┴────────────[39m[90m┴────────────────────────────────────────────────────────┘[39m
+
+"
+`;
+
+exports[`test create with script waits for a completed test 1`] = `
+"## Open menu
+
+[90m┌──────────────[39m[90m┬──────────────────────[39m[90m┬──────────────────[39m[90m┬──────────────────┐[39m
+[90m│[39m[1m Test Status  [22m[90m│[39m[1m Test Location        [22m[90m│[39m[1m Device Emulation [22m[90m│[39m[1m Connection Speed [22m[90m│[39m
+[90m├──────────────[39m[90m┼──────────────────────[39m[90m┼──────────────────[39m[90m┼──────────────────┤[39m
+[90m│[39m ✅ Completed [90m│[39m 🇦🇺 Sydney, Australia [90m│[39m Chrome Desktop   [90m│[39m Not Throttled    [90m│[39m
+[90m└──────────────[39m[90m┴──────────────────────[39m[90m┴──────────────────[39m[90m┴──────────────────┘[39m
+
+### Metrics
+
+[90m┌──────────────[39m[90m┬───────────────────────────[39m[90m┬──────────┐[39m
+[90m│[39m[1m Step         [22m[90m│[39m[1m Metric                    [22m[90m│[39m[1m Value    [22m[90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home      [90m│[39m Largest Contentful Paint  [90m│[39m 1.20 sec [90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home      [90m│[39m Cumulative Layout Shift   [90m│[39m 0.123    [90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home      [90m│[39m Total Blocking Time       [90m│[39m 0 ms     [90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 2. Open menu [90m│[39m Interaction to Next Paint [90m│[39m 40 ms    [90m│[39m
+[90m└──────────────[39m[90m┴───────────────────────────[39m[90m┴──────────┘[39m
+
+### Steps
+
+[90m┌──────────────[39m[90m┬──────────[39m[90m┬────────────[39m[90m┬──────────────────────────────────────────────────────────────────────────┐[39m
+[90m│[39m[1m Step         [22m[90m│[39m[1m Action   [22m[90m│[39m[1m Status     [22m[90m│[39m[1m Details                                                                  [22m[90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼──────────────────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 1. Home      [90m│[39m navigate [90m│[39m ✅ Success [90m│[39m                                                                          [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼──────────────────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 2. Open menu [90m│[39m click    [90m│[39m ✅ Success [90m│[39m button#menu, 1 ms input delay, 30 ms processing, 9 ms presentation delay [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼──────────────────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 3. Email     [90m│[39m fill     [90m│[39m ✅ Success [90m│[39m No interaction was recorded for this step                                [90m│[39m
+[90m└──────────────[39m[90m┴──────────[39m[90m┴────────────[39m[90m┴──────────────────────────────────────────────────────────────────────────┘[39m
+
+"
+`;

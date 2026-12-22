@@ -35,6 +35,12 @@ exports[`Index should be able to resolve the same dependencies 1`] = `
     "list": [Function],
     "update": [Function],
   },
+  "InteractionTest": {
+    "create": [Function],
+    "getList": [Function],
+    "getTestByUuid": [Function],
+    "waitForTest": [Function],
+  },
   "MetricBudget": {
     "create": [Function],
     "destroy": [Function],

@@ -1,4 +1,5 @@
 import { request } from './graphql.js'
+import { oneYearFromNow, waitForResult } from '../utils/tests.js'
 
 const CREATE_MUTATION = `
   mutation CreateSinglePageTest($url: URL!, $location: LocationTag!, $device: DeviceTag, $connection: ConnectionTag, $cookies: [CookieInput!], $headers: [HeaderInput!], $isPrivate: Boolean, $webhookUrl: URL, $webhookSecret: String, $expiresAt: ISO8601DateTime, $blockedHosts: [String!]) {
@@ -100,8 +101,7 @@ const create = async ({
   webhookUrl,
   webhookSecret,
   blockedHosts,
-  // Expire in 1 year
-  expiresAt = new Date(Date.now() + 31556952000).toISOString()
+  expiresAt = oneYearFromNow()
 }) => {
   const response = await request({
     query: CREATE_MUTATION,
@@ -120,14 +120,7 @@ const create = async ({
   return response.createTest
 }
 
-const delay = time => new Promise(resolve => setTimeout(resolve, time))
-const waitForTest = async uuid => {
-  while (true) {
-    await delay(5000)
-    const run = await getTestByUuid(uuid)
-    if (['completed', 'errored', 'timeout'].includes(run.status)) return run
-  }
-}
+const waitForTest = uuid => waitForResult(() => getTestByUuid(uuid))
 
 const getList = async () => {
   const response = await request({ query: LIST_QUERY })
