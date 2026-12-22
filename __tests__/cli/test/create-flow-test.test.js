@@ -1,17 +1,19 @@
 import {
   runCLI,
+  runCLIWithExitCode,
   setupIntegrationServer,
   teardownIntegrationServer,
   receivedRequests
 } from '../../utils'
 
-import completedTest from '../../fixtures/completedInteractionTest.json'
-import erroredTest from '../../fixtures/erroredInteractionTest.json'
+import completedTest from '../../fixtures/completedFlowTest.json'
+import erroredTest from '../../fixtures/erroredFlowTest.json'
+import partialTest from '../../fixtures/partialFlowTest.json'
 
 const command = 'test create --location=Sydney'
 const inlineScript =
   '\'[{"action":"click","selector":"#menu","measure":false}]\''
-const scriptPath = 'examples/interaction-test.json'
+const scriptPath = 'examples/flow-test.json'
 
 const firstError = output => output.match(/Error: (.*)/)?.[1].trim()
 
@@ -67,19 +69,35 @@ describe('test create with script', () => {
 
   test('shows the failed step', async () => {
     await setupIntegrationServer(erroredTest)
-    const out = await runCLI({
+    const { stdout, exitCode } = await runCLIWithExitCode({
       args: `${command} --script=${scriptPath} --waitForTest`
     })
-    expect(out).toMatchSnapshot()
+    expect(stdout).toMatchSnapshot()
+    expect(exitCode).toBe(1)
   }, 20000)
+
+  test.each([
+    ['a failed test', erroredTest, 1],
+    ['a failed run', partialTest, 1],
+    ['a completed test', completedTest, 0]
+  ])(
+    'sets the exit code for %s',
+    async (_, response, expected) => {
+      await setupIntegrationServer(response)
+      const { stdout, exitCode } = await runCLIWithExitCode({
+        args: `${command} --script=${scriptPath} --json`
+      })
+      expect(JSON.parse(stdout)).toEqual(response.data.organisation.flowTest)
+      expect(exitCode).toBe(expected)
+    },
+    20000
+  )
 
   test('returns JSON', async () => {
     const out = await runCLI({
       args: `${command} --script=${scriptPath} --json`
     })
-    expect(JSON.parse(out)).toEqual(
-      completedTest.data.organisation.interactionTest
-    )
+    expect(JSON.parse(out)).toEqual(completedTest.data.organisation.flowTest)
   }, 20000)
 
   test('returns Markdown', async () => {

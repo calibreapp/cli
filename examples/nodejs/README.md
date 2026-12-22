@@ -9,7 +9,7 @@ Each example can be run by executing it as a script, eg: `CALIBRE_API_TOKEN=YOUR
 ### Available examples
 
 - **[create-test.js](create-test.js)** - Creates a one-off test for a given URL
-- **[create-interaction-test.js](create-interaction-test.js)** - Runs an Interaction Test from a script of steps
+- **[create-flow-test.js](create-flow-test.js)** - Runs a Flow Test from a script of steps
 - **[list-agent-locations.js](list-agent-locations.js)** - Prints a list of Calibre’s test locations
 - **[world.js](world.js)** - Create a one-off test for a given URL from every Calibre test location
 - **[bulk-page-import.js](bulk-page-import.js)** - Adds pages to a pre-existing site from an array.

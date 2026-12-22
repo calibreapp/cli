@@ -1,9 +1,9 @@
 import ora from 'ora'
 
 import { getTestByUuid } from '../../api/test.js'
-import * as InteractionTest from '../../api/interaction-test.js'
+import * as FlowTest from '../../api/flow-test.js'
 import formatTest from '../../views/markdown.js'
-import interactionTestReport from '../../views/interaction-test.js'
+import flowTestReport from '../../views/flow-test.js'
 import { options } from '../../utils/cli.js'
 import { humaniseError } from '../../utils/api-error.js'
 
@@ -18,13 +18,13 @@ const main = async args => {
   try {
     const singlePageTest = await getTestByUuid(args.uuid)
     const response =
-      singlePageTest || (await InteractionTest.getTestByUuid(args.uuid))
+      singlePageTest || (await FlowTest.getTestByUuid(args.uuid))
 
     if (!response) throw new Error('Test not found')
 
     const markdownReport = singlePageTest
       ? singlePageTest.markdownReport
-      : interactionTestReport(response)
+      : flowTestReport(response)
 
     if (args.json) {
       return console.log(JSON.stringify(response, null, 2))
@@ -43,7 +43,7 @@ const main = async args => {
 
 const command = 'show <uuid>'
 const describe =
-  'See the results of a Single Page Test or Interaction Test (also as outputted by the test create command).'
+  'See the results of a Single Page Test or Flow Test (also as outputted by the test create command).'
 const handler = main
 const builder = {
   json: options.json,

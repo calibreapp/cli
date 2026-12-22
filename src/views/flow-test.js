@@ -119,7 +119,7 @@ const view = test => {
   const runs = test.runs || []
 
   return [
-    `## ${escape(test.name || test.url || 'Interaction Test')}`,
+    `## ${escape(test.name || test.url || 'Flow Test')}`,
     table(
       ['Test Status', 'Test Location', 'Device Emulation', 'Connection Speed'],
       [

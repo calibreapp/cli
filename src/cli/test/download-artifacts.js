@@ -5,7 +5,7 @@ import listr from 'listr'
 
 import download from '../../utils/download.js'
 import { fetchArtifacts } from '../../api/test.js'
-import * as InteractionTest from '../../api/interaction-test.js'
+import * as FlowTest from '../../api/flow-test.js'
 import { humaniseError } from '../../utils/api-error.js'
 import { options } from '../../utils/cli.js'
 
@@ -14,11 +14,11 @@ const main = async args => {
     const response = await fetchArtifacts(args.uuid)
 
     if (!response) {
-      const interactionTest = await InteractionTest.getTestByUuid(args.uuid)
+      const flowTest = await FlowTest.getTestByUuid(args.uuid)
 
       throw new Error(
-        interactionTest
-          ? `\`download-artifacts\` only supports Single Page Tests. Run \`calibre test show ${args.uuid} --json\` for the video and HAR URLs of an Interaction Test`
+        flowTest
+          ? `\`download-artifacts\` only supports Single Page Tests. Run \`calibre test show ${args.uuid} --json\` for the video and HAR URLs of a Flow Test`
           : 'Test not found'
       )
     }

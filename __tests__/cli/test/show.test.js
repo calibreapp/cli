@@ -5,7 +5,7 @@ import {
   receivedRequests
 } from '../../utils'
 
-import completedInteractionTest from '../../fixtures/completedInteractionTest.json'
+import completedFlowTest from '../../fixtures/completedFlowTest.json'
 import completedTest from '../../fixtures/completedTest.json'
 
 describe('test show', () => {
@@ -20,23 +20,23 @@ describe('test show', () => {
     expect(receivedRequests()).toHaveLength(1)
   })
 
-  test('shows an Interaction Test', async () => {
-    await setupIntegrationServer(completedInteractionTest)
+  test('shows a Flow Test', async () => {
+    await setupIntegrationServer(completedFlowTest)
     const out = await runCLI({ args: 'test show b1f7c0de' })
     expect(out).toMatchSnapshot()
   })
 
-  test('returns an Interaction Test as JSON', async () => {
-    await setupIntegrationServer(completedInteractionTest)
+  test('returns a Flow Test as JSON', async () => {
+    await setupIntegrationServer(completedFlowTest)
     const out = await runCLI({ args: 'test show b1f7c0de --json' })
     expect(JSON.parse(out)).toEqual(
-      completedInteractionTest.data.organisation.interactionTest
+      completedFlowTest.data.organisation.flowTest
     )
   })
 
   test('reports an unknown test', async () => {
     await setupIntegrationServer({
-      data: { organisation: { singlePageTest: null, interactionTest: null } }
+      data: { organisation: { singlePageTest: null, flowTest: null } }
     })
     const out = await runCLI({
       args: 'test show unknown --json',

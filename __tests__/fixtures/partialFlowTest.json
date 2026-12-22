@@ -1,6 +1,6 @@
 {
   "data": {
-    "createInteractionTest": {
+    "createFlowTest": {
       "uuid": "b1f7c0de-0000-4000-8000-000000000001",
       "name": "Open menu",
       "url": "https://example.com/",
@@ -8,7 +8,7 @@
     },
     "organisation": {
       "singlePageTest": null,
-      "interactionTest": {
+      "flowTest": {
         "steps": [
           {
             "action": "navigate",

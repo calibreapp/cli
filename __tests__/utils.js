@@ -1,6 +1,14 @@
 import express from 'express'
 import { execa } from 'execa'
 
+const runCLIWithExitCode = async ({ args = '' }) => {
+  const { stdout, exitCode } = await execa(`calibre ${args}`, {
+    shell: true,
+    reject: false
+  })
+  return { stdout, exitCode }
+}
+
 const runCLI = async ({ args = '', testForError = false }) => {
   try {
     const { stdout, stderr } = await execa(`calibre ${args}`, {
@@ -45,7 +53,7 @@ const startServer = (mockResponse, status, resolve, reject) => {
       res.status(status).json(mockResponse)
     })
 
-    server = app.listen(5678, (err) => {
+    server = app.listen(5678, err => {
       if (err) {
         reject(err)
       } else {
@@ -53,7 +61,7 @@ const startServer = (mockResponse, status, resolve, reject) => {
       }
     })
 
-    server.on('error', (err) => {
+    server.on('error', err => {
       reject(err)
     })
   } catch (error) {
@@ -62,9 +70,9 @@ const startServer = (mockResponse, status, resolve, reject) => {
 }
 
 const teardownIntegrationServer = () => {
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     if (server) {
-      server.close((err) => {
+      server.close(err => {
         if (err && err.code !== 'ERR_SERVER_NOT_RUNNING') {
           console.error('Error closing server:', err)
         }
@@ -78,6 +86,7 @@ const teardownIntegrationServer = () => {
 }
 
 export {
+  runCLIWithExitCode,
   runCLI,
   setupIntegrationServer,
   teardownIntegrationServer,

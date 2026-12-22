@@ -2,8 +2,8 @@ import { request } from './graphql.js'
 import { oneYearFromNow, waitForResult } from '../utils/tests.js'
 
 const CREATE_MUTATION = `
-  mutation CreateInteractionTest($name: String, $url: URL, $location: LocationTag!, $device: DeviceTag, $connection: ConnectionTag, $steps: [InteractionStepInput!]!, $runs: Int, $cookies: [CookieInput!], $headers: [HeaderInput!], $isPrivate: Boolean, $expiresAt: ISO8601DateTime, $blockedHosts: [String!]) {
-    createInteractionTest(name: $name, url: $url, location: $location, device: $device, connection: $connection, steps: $steps, runs: $runs, cookies: $cookies, headers: $headers, isPrivate: $isPrivate, expiresAt: $expiresAt, blockedHosts: $blockedHosts) {
+  mutation CreateFlowTest($name: String, $url: URL, $location: LocationTag!, $device: DeviceTag, $connection: ConnectionTag, $steps: [FlowStepInput!]!, $runs: Int, $cookies: [CookieInput!], $headers: [HeaderInput!], $isPrivate: Boolean, $expiresAt: ISO8601DateTime, $blockedHosts: [String!]) {
+    createFlowTest(name: $name, url: $url, location: $location, device: $device, connection: $connection, steps: $steps, runs: $runs, cookies: $cookies, headers: $headers, isPrivate: $isPrivate, expiresAt: $expiresAt, blockedHosts: $blockedHosts) {
       uuid
       name
       url
@@ -13,9 +13,9 @@ const CREATE_MUTATION = `
 `
 
 const LIST_QUERY = `
-  query ListInteractionTests($count: Int!, $cursor: String) {
+  query ListFlowTests($count: Int!, $cursor: String) {
     organisation {
-      interactionTests(first: $count, after: $cursor) {
+      flowTests(first: $count, after: $cursor) {
         pageInfo {
           hasPreviousPage
           hasNextPage
@@ -52,9 +52,9 @@ const LIST_QUERY = `
 `
 
 const GET_BY_UUID = `
-  query GetInteractionTest($uuid: ID!) {
+  query GetFlowTest($uuid: ID!) {
     organisation {
-      interactionTest(uuid: $uuid) {
+      flowTest(uuid: $uuid) {
         uuid
         name
         url
@@ -195,7 +195,7 @@ const create = async ({
     expiresAt,
     blockedHosts
   })
-  return response.createInteractionTest
+  return response.createFlowTest
 }
 
 const waitForTest = uuid => waitForResult(() => getTestByUuid(uuid))
@@ -203,16 +203,16 @@ const waitForTest = uuid => waitForResult(() => getTestByUuid(uuid))
 const getList = async ({ count = 25, cursor } = {}) => {
   const response = await request({ query: LIST_QUERY, count, cursor })
   return {
-    interactionTests: response.organisation.interactionTests.edges.map(
+    flowTests: response.organisation.flowTests.edges.map(
       edge => edge.node
     ),
-    pageInfo: response.organisation.interactionTests.pageInfo
+    pageInfo: response.organisation.flowTests.pageInfo
   }
 }
 
 const getTestByUuid = async uuid => {
   const response = await request({ query: GET_BY_UUID, uuid })
-  return response.organisation.interactionTest
+  return response.organisation.flowTest
 }
 
 export { create, getList, getTestByUuid, waitForTest }

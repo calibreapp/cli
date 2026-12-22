@@ -4,11 +4,11 @@ exports[`test create with script rejects test create --location=Sydney --script=
 
 exports[`test create with script rejects test create --location=Sydney --script='{"action":"click"}' 1`] = `"Please enter a valid \`script\`: a path to a JSON file or a JSON array of steps"`;
 
-exports[`test create with script rejects test create --location=Sydney --script=examples/interaction-test.json --runs=lots 1`] = `"Please enter a valid number of \`runs\`"`;
+exports[`test create with script rejects test create --location=Sydney --script=examples/flow-test.json --runs=lots 1`] = `"Please enter a valid number of \`runs\`"`;
 
-exports[`test create with script rejects test create --location=Sydney --script=examples/interaction-test.json --webhookSecret=secret 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Interaction Tests"`;
+exports[`test create with script rejects test create --location=Sydney --script=examples/flow-test.json --webhookSecret=secret 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Flow Tests"`;
 
-exports[`test create with script rejects test create --location=Sydney --script=examples/interaction-test.json --webhookUrl=https://example.com 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Interaction Tests"`;
+exports[`test create with script rejects test create --location=Sydney --script=examples/flow-test.json --webhookUrl=https://example.com 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Flow Tests"`;
 
 exports[`test create with script rejects test create --location=Sydney --script=missing.json 1`] = `"Please enter a valid \`script\`: a path to a JSON file or a JSON array of steps"`;
 

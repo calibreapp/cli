@@ -4,15 +4,15 @@ import {
   teardownIntegrationServer
 } from '../../utils'
 
-import completedInteractionTest from '../../fixtures/completedInteractionTest.json'
+import completedFlowTest from '../../fixtures/completedFlowTest.json'
 
 describe('test download-artifacts', () => {
   afterAll(async () => await teardownIntegrationServer())
 
   test.each([[''], ['--json']])(
-    'rejects an Interaction Test %s',
+    'rejects a Flow Test %s',
     async flag => {
-      await setupIntegrationServer(completedInteractionTest)
+      await setupIntegrationServer(completedFlowTest)
       const out = await runCLI({
         args: `test download-artifacts b1f7c0de ${flag}`,
         testForError: true
@@ -23,7 +23,7 @@ describe('test download-artifacts', () => {
 
   test('reports an unknown test', async () => {
     await setupIntegrationServer({
-      data: { organisation: { singlePageTest: null, interactionTest: null } }
+      data: { organisation: { singlePageTest: null, flowTest: null } }
     })
     const out = await runCLI({
       args: 'test download-artifacts unknown',

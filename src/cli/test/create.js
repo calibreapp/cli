@@ -5,9 +5,9 @@ import cookiefile from 'cookiefile'
 import fs from 'fs'
 
 import { create, waitForTest } from '../../api/test.js'
-import * as InteractionTest from '../../api/interaction-test.js'
+import * as FlowTest from '../../api/flow-test.js'
 import formatTest from '../../views/markdown.js'
-import interactionTestReport from '../../views/interaction-test.js'
+import flowTestReport from '../../views/flow-test.js'
 import { humaniseError } from '../../utils/api-error.js'
 import { options } from '../../utils/cli.js'
 
@@ -43,7 +43,7 @@ const parseScript = script => {
 const validateScriptOptions = (args, steps) => {
   if (args.webhookUrl !== undefined || args.webhookSecret !== undefined) {
     throw new Error(
-      '`webhookUrl` and `webhookSecret` are not supported by Interaction Tests'
+      '`webhookUrl` and `webhookSecret` are not supported by Flow Tests'
     )
   }
 
@@ -61,32 +61,33 @@ const validateScriptOptions = (args, steps) => {
   }
 }
 
-const runInteractionTest = async ({ args, spinner, ...attributes }) => {
-  const { uuid } = await InteractionTest.create({ ...args, ...attributes })
+const runFlowTest = async ({ args, spinner, ...attributes }) => {
+  const { uuid } = await FlowTest.create({ ...args, ...attributes })
 
   if (spinner && !args.waitForTest) {
-    spinner.succeed(`Interaction Test scheduled: ${uuid}`)
+    spinner.succeed(`Flow Test scheduled: ${uuid}`)
     console.log(`View the results by running \`calibre test show ${uuid}\``)
     return
   }
 
-  const test = await InteractionTest.waitForTest(uuid)
+  const test = await FlowTest.waitForTest(uuid)
+  const failedRuns = test.runs.filter(run => run.status !== 'completed')
+
+  if (test.status !== 'completed' || failedRuns.length) process.exitCode = 1
 
   if (args.json) return console.log(JSON.stringify(test, null, 2))
 
-  const report = interactionTestReport(test)
+  const report = flowTestReport(test)
   if (args.markdown) return console.log(report)
 
-  const failedRuns = test.runs.filter(run => run.status !== 'completed')
-
   if (test.status !== 'completed') {
-    spinner.fail(`Interaction Test failed: ${uuid}`)
+    spinner.fail(`Flow Test failed: ${uuid}`)
   } else if (failedRuns.length) {
     spinner.warn(
-      `Interaction Test complete: ${uuid} (${failedRuns.length} of ${test.runs.length} runs failed)`
+      `Flow Test complete: ${uuid} (${failedRuns.length} of ${test.runs.length} runs failed)`
     )
   } else {
-    spinner.succeed(`Interaction Test complete: ${uuid}`)
+    spinner.succeed(`Flow Test complete: ${uuid}`)
   }
 
   console.log(formatTest(report))
@@ -175,7 +176,7 @@ const main = async function (args) {
 
   try {
     if (steps) {
-      return await runInteractionTest({
+      return await runFlowTest({
         args,
         spinner,
         steps,
@@ -213,6 +214,7 @@ const main = async function (args) {
       }
     }
   } catch (e) {
+    if (steps) process.exitCode = 1
     if (args.json || args.markdown) return console.error(e)
     spinner.fail()
     throw new Error(humaniseError(e))
@@ -221,7 +223,7 @@ const main = async function (args) {
 
 const command = 'create [url] [options]'
 const describe =
-  'Run a Single Page Test against any public URL, or an Interaction Test from a script of steps.'
+  'Run a Single Page Test against any public URL, or a Flow Test from a script of steps.'
 const builder = {
   device: {
     describe: 'Choose the emulated test device.'
@@ -236,18 +238,18 @@ const builder = {
   },
   script: {
     describe:
-      'Run an Interaction Test by providing a path to a JSON file or a valid JSON array of steps. The URL is optional when the first step is navigate.',
+      'Run a Flow Test by providing a path to a JSON file or a valid JSON array of steps. The URL is optional when the first step is navigate.',
     type: 'string',
     requiresArg: true
   },
   runs: {
     describe:
-      'Set how many times to run an Interaction Test. Each run uses one test from your plan.',
+      'Set how many times to run a Flow Test. Each run uses one test from your plan.',
     type: 'number',
     requiresArg: true
   },
   name: {
-    describe: 'Name an Interaction Test.',
+    describe: 'Name a Flow Test.',
     type: 'string',
     requiresArg: true
   },
@@ -260,7 +262,7 @@ const builder = {
   },
   private: {
     describe:
-      'Make the results of a test private (only accessible by members of your Calibre organisation). Interaction Tests are private unless you pass --no-private.',
+      'Make the results of a test private (only accessible by members of your Calibre organisation). Flow Tests are private unless you pass --no-private.',
     type: 'boolean'
   },
   expiresAt: {
