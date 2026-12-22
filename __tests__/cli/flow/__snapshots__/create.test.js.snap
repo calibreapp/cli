@@ -1,24 +1,20 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`test create with script rejects test create --location=Sydney --script='[{"action":"click","selector":"#menu","measure":false}]' 1`] = `"Please enter a URL, or start the script with a navigate step"`;
+exports[`flow create rejects flow create '[{"action":"click","selector":"#menu","measure":false}]' --location=Sydney --url=nope 1`] = `"Error: Please enter a valid URL "`;
 
-exports[`test create with script rejects test create --location=Sydney --script='{"action":"click"}' 1`] = `"Please enter a valid \`script\`: a path to a JSON file or a JSON array of steps"`;
+exports[`flow create rejects flow create '[{"action":"click","selector":"#menu","measure":false}]' --location=Sydney 1`] = `"Error: Please start with a navigate step, or set \`url\` "`;
 
-exports[`test create with script rejects test create --location=Sydney --script=examples/flow-test.json --runs=lots 1`] = `"Please enter a valid number of \`runs\`"`;
+exports[`flow create rejects flow create '{"action":"click"}' --location=Sydney 1`] = `"Error: Please enter valid steps: a path to a JSON file or a JSON array "`;
 
-exports[`test create with script rejects test create --location=Sydney --script=examples/flow-test.json --webhookSecret=secret 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Flow Tests"`;
+exports[`flow create rejects flow create --location=Sydney 1`] = `"Not enough non-option arguments: got 0, need at least 1 "`;
 
-exports[`test create with script rejects test create --location=Sydney --script=examples/flow-test.json --webhookUrl=https://example.com 1`] = `"\`webhookUrl\` and \`webhookSecret\` are not supported by Flow Tests"`;
+exports[`flow create rejects flow create examples/flow-test.json --location=Sydney --expiresAt=soon 1`] = `"Error: Please enter a valid \`expiresAt\` ISO8601 date time string "`;
 
-exports[`test create with script rejects test create --location=Sydney --script=missing.json 1`] = `"Please enter a valid \`script\`: a path to a JSON file or a JSON array of steps"`;
+exports[`flow create rejects flow create examples/flow-test.json --location=Sydney --runs=lots 1`] = `"Error: Please enter a valid number of \`runs\` "`;
 
-exports[`test create with script rejects test create --location=Sydney 1`] = `"Please enter a valid URL"`;
+exports[`flow create rejects flow create missing.json --location=Sydney 1`] = `"Error: Please enter valid steps: a path to a JSON file or a JSON array "`;
 
-exports[`test create with script rejects test create https://example.com --location=Sydney --name=Home 1`] = `"\`name\` and \`runs\` can only be used with \`script\`"`;
-
-exports[`test create with script rejects test create https://example.com --location=Sydney --runs=3 1`] = `"\`name\` and \`runs\` can only be used with \`script\`"`;
-
-exports[`test create with script returns Markdown 1`] = `
+exports[`flow create returns Markdown 1`] = `
 "## Open menu
 
 | Test Status | Test Location | Device Emulation | Connection Speed |
@@ -43,9 +39,9 @@ exports[`test create with script returns Markdown 1`] = `
 | 3. Email | fill | ✅ Success | No interaction was recorded for this step |"
 `;
 
-exports[`test create with script schedules a script from a file without a URL 1`] = `"View the results by running \`calibre test show b1f7c0de-0000-4000-8000-000000000001\`"`;
+exports[`flow create schedules steps from a file 1`] = `"View the results by running \`calibre flow show b1f7c0de-0000-4000-8000-000000000001\`"`;
 
-exports[`test create with script shows the failed step 1`] = `
+exports[`flow create shows the failed step 1`] = `
 "## Open menu
 
 [90m┌─────────────[39m[90m┬──────────────────────[39m[90m┬──────────────────[39m[90m┬──────────────────┐[39m
@@ -83,7 +79,7 @@ exports[`test create with script shows the failed step 1`] = `
 "
 `;
 
-exports[`test create with script waits for a completed test 1`] = `
+exports[`flow create waits for a completed test 1`] = `
 "## Open menu
 
 [90m┌──────────────[39m[90m┬──────────────────────[39m[90m┬──────────────────[39m[90m┬──────────────────┐[39m

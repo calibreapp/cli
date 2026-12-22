@@ -2,10 +2,9 @@
 
 ## 🚩 Commands and flags
 
-- Adds `--script` flag to `calibre test create` to run a Flow Test from a JSON file or a JSON array of steps. The URL is optional when the first step is `navigate`.
-- Adds `--runs` and `--name` flags to `calibre test create` for Flow Tests.
-- `calibre test show` displays the results of Flow Tests.
-- `calibre test create --script` exits with code 1 when a Flow Test or any of its runs fails.
+- Adds `calibre flow create <steps>` to run a Flow Test from a JSON file or a JSON array of steps. Exits with code 1 when a run fails.
+- Adds `calibre flow show <uuid>` to view the results of a Flow Test.
+- Adds `calibre flow list` to list Flow Tests.
 
 ## 🛠 Core
 

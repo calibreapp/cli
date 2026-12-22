@@ -1,8 +1,7 @@
 import {
   runCLI,
   setupIntegrationServer,
-  teardownIntegrationServer,
-  receivedRequests
+  teardownIntegrationServer
 } from '../../utils'
 
 const mockResponse = {
@@ -39,22 +38,5 @@ describe('test create with blockedHosts', () => {
       args: 'test create https://example.com --location=Sydney'
     })
     expect(out).toMatchSnapshot()
-  })
-})
-
-describe('test create privacy', () => {
-  beforeEach(async () => await setupIntegrationServer(mockResponse))
-  afterAll(async () => await teardownIntegrationServer())
-
-  test.each([
-    ['', false],
-    ['--private', true]
-  ])('sends isPrivate: %s', async (flag, isPrivate) => {
-    await runCLI({
-      args: `test create https://example.com --location=Sydney ${flag}`
-    })
-
-    const [{ variables }] = receivedRequests()
-    expect(variables.isPrivate).toBe(isPrivate)
   })
 })

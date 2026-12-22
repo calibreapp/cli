@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`flow list lists Flow Tests 1`] = `
+"2 Flow Tests
+UUID     | NAME                 | DEVICE  | CONNECTION    | LOCATION | STATUS    | CREATED           
+b1f7c0de | Open menu            | Desktop | Not Throttled | Sydney   | completed | 1:00AM 22-Dec-2026
+c2a8d1ef | https://example.com/ | Desktop | Not Throttled | Sydney   | completed | 1:00AM 22-Dec-2026
+To see more, run: calibre flow list --cursor=Mg"
+`;

@@ -21,6 +21,9 @@ Commands:
                                from a single device. This command also supports
                                viewing all Single Page Tests and retrieving
                                their artifacts.
+  calibre flow <command>       Use the flow command to run Flow Tests: a list of
+                               steps, such as clicking and typing, run in a real
+                               browser and measured.
   calibre team <command>       Use the team command to manage Teams.
   calibre token <command>      Use the token command to store or revoke a
                                Calibre API token. You can also save your token
@@ -37,10 +40,11 @@ Options:
 
 Examples:
 
-  calibre token set <token>  Store Calibre API token in
-                             ~/.config/configstore/calibre.json
-  calibre site list          List the sites in your Calibre account
-  calibre test create <url>  Create a single page test
+  calibre token set <token>    Store Calibre API token in
+                               ~/.config/configstore/calibre.json
+  calibre site list            List the sites in your Calibre account
+  calibre test create <url>    Create a single page test
+  calibre flow create <steps>  Create a Flow Test
 
 For more information on Calibre, see https://calibreapp.com"
 `;

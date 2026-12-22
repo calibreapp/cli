@@ -5,23 +5,12 @@ import listr from 'listr'
 
 import download from '../../utils/download.js'
 import { fetchArtifacts } from '../../api/test.js'
-import * as FlowTest from '../../api/flow-test.js'
 import { humaniseError } from '../../utils/api-error.js'
 import { options } from '../../utils/cli.js'
 
 const main = async args => {
   try {
     const response = await fetchArtifacts(args.uuid)
-
-    if (!response) {
-      const flowTest = await FlowTest.getTestByUuid(args.uuid)
-
-      throw new Error(
-        flowTest
-          ? `\`download-artifacts\` only supports Single Page Tests. Run \`calibre test show ${args.uuid} --json\` for the video and HAR URLs of a Flow Test`
-          : 'Test not found'
-      )
-    }
 
     if (args.json) return console.log(JSON.stringify(response, null, 2))
 
@@ -77,7 +66,7 @@ const main = async args => {
 
 const command = 'download-artifacts <uuid>'
 const describe =
-  'Download the artifacts of a Single Page Test to ./test-artifacts/<uuid>. Includes: lighthouse.json, render progress screenshots, render progress MP4 video, HAR file (request log) and all other metrics and data available through the Calibre interface.'
+  'Download the artifacts of a test to ./test-artifacts/<uuid>. Includes: lighthouse.json, render progress screenshots, render progress MP4 video, HAR file (request log) and all other metrics and data available through the Calibre interface.'
 const handler = main
 const builder = {
   json: options.json
