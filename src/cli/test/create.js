@@ -1,71 +1,29 @@
 import { URL } from 'url'
 
 import ora from 'ora'
-import cookiefile from 'cookiefile'
-import fs from 'fs'
 
 import { create, waitForTest } from '../../api/test.js'
 import formatTest from '../../views/markdown.js'
 import { humaniseError } from '../../utils/api-error.js'
 import { options } from '../../utils/cli.js'
-
-const { CookieMap } = cookiefile
+import {
+  parseCookieJar,
+  parseHeaders,
+  parseBlockedHosts,
+  validateExpiresAt,
+  testOptions
+} from '../../utils/test-options.js'
 
 const main = async function (args) {
   let spinner
-  let cookies = []
-  let headers = []
-  let blockedHosts = []
 
   if (!args.json && !args.markdown) {
     spinner = ora('Connecting to Calibre').start()
   }
 
-  if (args.cookieJar) {
-    const jar = new CookieMap(args.cookieJar)
-
-    for (const cookie of jar.values()) {
-      const { name, value, domain, path, httpOnly, https } = cookie
-
-      cookies.push({ name, value, domain, path, httpOnly, secure: https })
-    }
-  }
-
-  if (args.headers) {
-    try {
-      headers = JSON.parse(args.headers)
-    } catch {
-      // eslint-disable-next-line security/detect-non-literal-fs-filename
-      headers = fs.readFileSync(args.headers, 'utf-8')
-      headers = JSON.parse(headers)
-    }
-
-    headers = [].concat(headers).map(header => {
-      const name = Object.keys(header)[0]
-      return {
-        name,
-        // eslint-disable-next-line security/detect-object-injection
-        value: header[name]
-      }
-    })
-  }
-
-  if (args.blockedHosts) {
-    try {
-      blockedHosts = JSON.parse(args.blockedHosts)
-    } catch {
-      try {
-        // eslint-disable-next-line security/detect-non-literal-fs-filename
-        blockedHosts = fs.readFileSync(args.blockedHosts, 'utf-8')
-        blockedHosts = JSON.parse(blockedHosts)
-      } catch {
-        blockedHosts = args.blockedHosts.split(',').map(host => host.trim())
-      }
-    }
-
-    blockedHosts = [].concat(blockedHosts)
-  }
-
+  const cookies = parseCookieJar(args.cookieJar)
+  const headers = parseHeaders(args.headers)
+  const blockedHosts = parseBlockedHosts(args.blockedHosts)
   const isPrivate = args.private
 
   try {
@@ -82,15 +40,7 @@ const main = async function (args) {
     }
   }
 
-  if (args.expiresAt) {
-    const date = new Date(args.expiresAt).valueOf()
-
-    if (isNaN(date)) {
-      throw new Error(
-        'Please enter a valid `expiresAt` ISO8601 date time string'
-      )
-    }
-  }
+  validateExpiresAt(args.expiresAt)
 
   try {
     const { uuid, formattedTestUrl } = await create({
@@ -129,17 +79,9 @@ const main = async function (args) {
 const command = 'create <url> [options]'
 const describe = 'Run a Single Page Test against any public URL.'
 const builder = {
-  device: {
-    describe: 'Choose the emulated test device.'
-  },
-  location: {
-    demandOption: true,
-    requiresArg: true,
-    describe: 'Choose the location for the test.'
-  },
-  connection: {
-    describe: 'Choose the emulated network connection speed.'
-  },
+  device: testOptions.device,
+  location: testOptions.location,
+  connection: testOptions.connection,
   webhookUrl: {
     describe: 'Test result JSON will be sent to this URL using HTTP POST.'
   },
@@ -153,25 +95,10 @@ const builder = {
     type: 'boolean',
     default: false
   },
-  expiresAt: {
-    describe:
-      'Set a future UTC date time string (ISO8601). After this date, the test will be automatically deleted. (Min=24 hrs, Max=2 years) e.g.: 2025-12-31T23:59:59Z',
-    type: 'string',
-    default: new Date(Date.now() + 31556952000).toISOString(),
-    defaultDescription: 'Default: Expires 1 year from creation date.'
-  },
-  'cookie-jar': {
-    describe:
-      'Set cookies by specifying a path to a Netscape formatted cookie jar file.'
-  },
-  headers: {
-    describe:
-      'Set HTTP headers by providing a path to a JSON file or a valid JSON key-value pairs.'
-  },
-  blockedHosts: {
-    describe:
-      'Block hosts by providing a comma-separated list, a path to a JSON file, or a valid JSON array. Supports wildcards (e.g., "*.example.com").'
-  },
+  expiresAt: testOptions.expiresAt,
+  'cookie-jar': testOptions['cookie-jar'],
+  headers: testOptions.headers,
+  blockedHosts: testOptions.blockedHosts,
   json: options.json,
   markdown: options.markdown,
   waitForTest: {

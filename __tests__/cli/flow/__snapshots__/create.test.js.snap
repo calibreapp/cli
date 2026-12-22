@@ -1,0 +1,118 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`flow create rejects flow create '[{"action":"click","selector":"#menu","measure":false}]' --location=Sydney --url=nope 1`] = `"Error: Please enter a valid URL "`;
+
+exports[`flow create rejects flow create '[{"action":"click","selector":"#menu","measure":false}]' --location=Sydney 1`] = `"Error: Please start with a navigate step, or set \`url\` "`;
+
+exports[`flow create rejects flow create '{"action":"click"}' --location=Sydney 1`] = `"Error: Please enter valid steps: a path to a JSON file or a JSON array "`;
+
+exports[`flow create rejects flow create --location=Sydney 1`] = `"Not enough non-option arguments: got 0, need at least 1 "`;
+
+exports[`flow create rejects flow create examples/flow-test.json --location=Sydney --expiresAt=soon 1`] = `"Error: Please enter a valid \`expiresAt\` ISO8601 date time string "`;
+
+exports[`flow create rejects flow create examples/flow-test.json --location=Sydney --runs=lots 1`] = `"Error: Please enter a valid number of \`runs\` "`;
+
+exports[`flow create rejects flow create missing.json --location=Sydney 1`] = `"Error: Please enter valid steps: a path to a JSON file or a JSON array "`;
+
+exports[`flow create returns Markdown 1`] = `
+"## Open menu
+
+| Test Status | Test Location | Device Emulation | Connection Speed |
+| -- | -- | -- | -- |
+| ✅ Completed | 🇦🇺 Sydney, Australia | Chrome Desktop | Not Throttled |
+
+### Metrics
+
+| Step | Metric | Value |
+| -- | -- | -- |
+| 1. Home | Largest Contentful Paint | 1.20 sec |
+| 1. Home | Cumulative Layout Shift | 0.123 |
+| 1. Home | Total Blocking Time | 0 ms |
+| 2. Open menu | Interaction to Next Paint | 40 ms |
+
+### Steps
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ✅ Success | button#menu, 1 ms input delay, 30 ms processing, 9 ms presentation delay |
+| 3. Email | fill | ✅ Success | No interaction was recorded for this step |"
+`;
+
+exports[`flow create schedules steps from a file 1`] = `"View the results by running \`calibre flow show b1f7c0de-0000-4000-8000-000000000001\`"`;
+
+exports[`flow create shows the failed step 1`] = `
+"## Open menu
+
+[90m┌─────────────[39m[90m┬──────────────────────[39m[90m┬──────────────────[39m[90m┬──────────────────┐[39m
+[90m│[39m[1m Test Status [22m[90m│[39m[1m Test Location        [22m[90m│[39m[1m Device Emulation [22m[90m│[39m[1m Connection Speed [22m[90m│[39m
+[90m├─────────────[39m[90m┼──────────────────────[39m[90m┼──────────────────[39m[90m┼──────────────────┤[39m
+[90m│[39m ❌ Errored  [90m│[39m 🇦🇺 Sydney, Australia [90m│[39m Chrome Desktop   [90m│[39m Not Throttled    [90m│[39m
+[90m└─────────────[39m[90m┴──────────────────────[39m[90m┴──────────────────[39m[90m┴──────────────────┘[39m
+
+### Metrics
+
+[90m┌─────────[39m[90m┬──────────────────────────[39m[90m┬──────────┐[39m
+[90m│[39m[1m Step    [22m[90m│[39m[1m Metric                   [22m[90m│[39m[1m Value    [22m[90m│[39m
+[90m├─────────[39m[90m┼──────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home [90m│[39m Largest Contentful Paint [90m│[39m 1.40 sec [90m│[39m
+[90m├─────────[39m[90m┼──────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home [90m│[39m Cumulative Layout Shift  [90m│[39m 0.123    [90m│[39m
+[90m├─────────[39m[90m┼──────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home [90m│[39m Total Blocking Time      [90m│[39m 0 ms     [90m│[39m
+[90m└─────────[39m[90m┴──────────────────────────[39m[90m┴──────────┘[39m
+
+### Steps
+
+❌ Step 2 (click "#menu") failed: timed out after 10000ms
+
+[90m┌──────────────[39m[90m┬──────────[39m[90m┬────────────[39m[90m┬────────────────────────────────────────────────────────┐[39m
+[90m│[39m[1m Step         [22m[90m│[39m[1m Action   [22m[90m│[39m[1m Status     [22m[90m│[39m[1m Details                                                [22m[90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼────────────────────────────────────────────────────────┤[39m
+[90m│[39m 1. Home      [90m│[39m navigate [90m│[39m ✅ Success [90m│[39m                                                        [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼────────────────────────────────────────────────────────┤[39m
+[90m│[39m 2. Open menu [90m│[39m click    [90m│[39m ❌ Failed  [90m│[39m Step 2 (click "#menu") failed: timed out after 10000ms [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼────────────────────────────────────────────────────────┤[39m
+[90m│[39m 3. Email     [90m│[39m fill     [90m│[39m ➖ Skipped [90m│[39m                                                        [90m│[39m
+[90m└──────────────[39m[90m┴──────────[39m[90m┴────────────[39m[90m┴────────────────────────────────────────────────────────┘[39m
+
+"
+`;
+
+exports[`flow create waits for a completed test 1`] = `
+"## Open menu
+
+[90m┌──────────────[39m[90m┬──────────────────────[39m[90m┬──────────────────[39m[90m┬──────────────────┐[39m
+[90m│[39m[1m Test Status  [22m[90m│[39m[1m Test Location        [22m[90m│[39m[1m Device Emulation [22m[90m│[39m[1m Connection Speed [22m[90m│[39m
+[90m├──────────────[39m[90m┼──────────────────────[39m[90m┼──────────────────[39m[90m┼──────────────────┤[39m
+[90m│[39m ✅ Completed [90m│[39m 🇦🇺 Sydney, Australia [90m│[39m Chrome Desktop   [90m│[39m Not Throttled    [90m│[39m
+[90m└──────────────[39m[90m┴──────────────────────[39m[90m┴──────────────────[39m[90m┴──────────────────┘[39m
+
+### Metrics
+
+[90m┌──────────────[39m[90m┬───────────────────────────[39m[90m┬──────────┐[39m
+[90m│[39m[1m Step         [22m[90m│[39m[1m Metric                    [22m[90m│[39m[1m Value    [22m[90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home      [90m│[39m Largest Contentful Paint  [90m│[39m 1.20 sec [90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home      [90m│[39m Cumulative Layout Shift   [90m│[39m 0.123    [90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 1. Home      [90m│[39m Total Blocking Time       [90m│[39m 0 ms     [90m│[39m
+[90m├──────────────[39m[90m┼───────────────────────────[39m[90m┼──────────┤[39m
+[90m│[39m 2. Open menu [90m│[39m Interaction to Next Paint [90m│[39m 40 ms    [90m│[39m
+[90m└──────────────[39m[90m┴───────────────────────────[39m[90m┴──────────┘[39m
+
+### Steps
+
+[90m┌──────────────[39m[90m┬──────────[39m[90m┬────────────[39m[90m┬──────────────────────────────────────────────────────────────────────────┐[39m
+[90m│[39m[1m Step         [22m[90m│[39m[1m Action   [22m[90m│[39m[1m Status     [22m[90m│[39m[1m Details                                                                  [22m[90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼──────────────────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 1. Home      [90m│[39m navigate [90m│[39m ✅ Success [90m│[39m                                                                          [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼──────────────────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 2. Open menu [90m│[39m click    [90m│[39m ✅ Success [90m│[39m button#menu, 1 ms input delay, 30 ms processing, 9 ms presentation delay [90m│[39m
+[90m├──────────────[39m[90m┼──────────[39m[90m┼────────────[39m[90m┼──────────────────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 3. Email     [90m│[39m fill     [90m│[39m ✅ Success [90m│[39m No interaction was recorded for this step                                [90m│[39m
+[90m└──────────────[39m[90m┴──────────[39m[90m┴────────────[39m[90m┴──────────────────────────────────────────────────────────────────────────┘[39m
+
+"
+`;

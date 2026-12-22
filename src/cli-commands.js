@@ -6,6 +6,7 @@ import * as Crux from './cli/crux.js'
 import * as Rum from './cli/rum.js'
 import * as Team from './cli/team.js'
 import * as Test from './cli/test.js'
+import * as Flow from './cli/flow.js'
 import * as Token from './cli/token.js'
 import * as MetricList from './cli/metric-list.js'
 
@@ -55,6 +56,7 @@ const commands = [
   Crux,
   Rum,
   Test,
+  Flow,
   Team,
   Token,
   Request,

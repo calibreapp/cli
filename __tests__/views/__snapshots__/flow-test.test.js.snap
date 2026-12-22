@@ -1,0 +1,95 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Flow Test completed 1`] = `
+"## Open menu
+
+| Test Status | Test Location | Device Emulation | Connection Speed |
+| -- | -- | -- | -- |
+| ✅ Completed | 🇦🇺 Sydney, Australia | Chrome Desktop | Not Throttled |
+
+### Metrics
+
+| Step | Metric | Value |
+| -- | -- | -- |
+| 1. Home | Largest Contentful Paint | 1.20 sec |
+| 1. Home | Cumulative Layout Shift | 0.123 |
+| 1. Home | Total Blocking Time | 0 ms |
+| 2. Open menu | Interaction to Next Paint | 40 ms |
+
+### Steps
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ✅ Success | button#menu, 1 ms input delay, 30 ms processing, 9 ms presentation delay |
+| 3. Email | fill | ✅ Success | No interaction was recorded for this step |"
+`;
+
+exports[`Flow Test errored 1`] = `
+"## Open menu
+
+| Test Status | Test Location | Device Emulation | Connection Speed |
+| -- | -- | -- | -- |
+| ❌ Errored | 🇦🇺 Sydney, Australia | Chrome Desktop | Not Throttled |
+
+### Metrics
+
+| Step | Metric | Value |
+| -- | -- | -- |
+| 1. Home | Largest Contentful Paint | 1.40 sec |
+| 1. Home | Cumulative Layout Shift | 0.123 |
+| 1. Home | Total Blocking Time | 0 ms |
+
+### Steps
+
+❌ Step 2 (click "#menu") failed: timed out after 10000ms
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ❌ Failed | Step 2 (click "#menu") failed: timed out after 10000ms |
+| 3. Email | fill | ➖ Skipped |  |"
+`;
+
+exports[`Flow Test many runs with a failed run 1`] = `
+"## Open menu
+
+| Test Status | Test Location | Device Emulation | Connection Speed |
+| -- | -- | -- | -- |
+| ✅ Completed | 🇦🇺 Sydney, Australia | Chrome Desktop | Not Throttled |
+
+### Metrics
+
+| Step | Metric | Median | Run 1 | Run 2 | Run 3 |
+| -- | -- | -- | -- | -- | -- |
+| 1. Home | Largest Contentful Paint | 1.20 sec | 1.20 sec | 1.40 sec | 1.10 sec |
+| 1. Home | Cumulative Layout Shift | 0.123 | 0.123 | 0.123 | 0.123 |
+| 1. Home | Total Blocking Time | 0 ms | 0 ms | 0 ms | 0 ms |
+| 2. Open menu | Interaction to Next Paint | 56 ms | 40 ms | - | 56 ms |
+
+### Run 1: ✅ Completed
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ✅ Success | button#menu, 1 ms input delay, 30 ms processing, 9 ms presentation delay |
+| 3. Email | fill | ✅ Success | No interaction was recorded for this step |
+
+### Run 2: ❌ Errored
+
+❌ Step 2 (click "#menu") failed: timed out after 10000ms
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ❌ Failed | Step 2 (click "#menu") failed: timed out after 10000ms |
+| 3. Email | fill | ➖ Skipped |  |
+
+### Run 3: ✅ Completed
+
+| Step | Action | Status | Details |
+| -- | -- | -- | -- |
+| 1. Home | navigate | ✅ Success |  |
+| 2. Open menu | click | ✅ Success | button#menu, 1 ms input delay, 46 ms processing, 9 ms presentation delay |
+| 3. Email | fill | ✅ Success | No interaction was recorded for this step |"
+`;

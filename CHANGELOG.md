@@ -1,3 +1,19 @@
+# 7.1.0 (Unreleased)
+
+## 🚩 Commands and flags
+
+- Adds `calibre flow create <steps>` to run a Flow Test from a JSON file or a JSON array of steps. Exits with code 1 when a run fails.
+- Adds `calibre flow show <uuid>` to view the results of a Flow Test.
+- Adds `calibre flow list` to list Flow Tests.
+
+## 🛠 Core
+
+- Adds `FlowTest` to the Node.js API, with `create`, `getList`, `getTestByUuid` and `waitForTest`.
+
+## 📖 Documentation
+
+- Adds an example script (`examples/flow-test.json`) with Bash (`examples/bash/create-flow-test.sh`) and Node.js (`examples/nodejs/create-flow-test.js`) examples.
+
 # 7.0.0 (2026-05-07)
 
 ## ⚠️ Major release with breaking changes

@@ -36,6 +36,7 @@ yargs(hideBin(process.argv))
   )
   .example('$0 site list', 'List the sites in your Calibre account')
   .example('$0 test create <url>', 'Create a single page test')
+  .example('$0 flow create <steps>', 'Create a Flow Test')
   .fail((message, error, yargs) => {
     console.error(
       '\n\n',

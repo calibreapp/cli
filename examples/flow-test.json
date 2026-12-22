@@ -1,0 +1,18 @@
+[
+  {
+    "action": "navigate",
+    "name": "Home",
+    "url": "https://calibreapp.com/"
+  },
+  {
+    "action": "click",
+    "name": "Open pricing",
+    "selector": "a[href='/pricing']",
+    "waitFor": "navigation"
+  },
+  {
+    "action": "waitFor",
+    "name": "Pricing visible",
+    "selector": "h1"
+  }
+]

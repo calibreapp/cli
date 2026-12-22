@@ -431,7 +431,7 @@ Flags:
   * `--webhookUrl`: Test result JSON will be sent to this URL using HTTP POST.,
   * `--webhookSecret`: Secret used to sign the webhook payload. Secret can be validated using `Calibre-HMAC-SHA256-Signature` HTTP header. See https://calibreapp.com/docs/integrations/webhooks#webhook-security-and-verification for more information.,
   * `--private`: Make the results of a test private (only accessible by members of your Calibre organisation). (boolean),
-  * `--expiresAt`: Set a future UTC date time string (ISO8601). After this date, the test will be automatically deleted. (Min=24 hrs, Max=2 years) e.g.: 2025-12-31T23:59:59Z (Default: Expires 1 year from creation date.: `2027-05-07T10:11:50.149Z`) (string),
+  * `--expiresAt`: Set a future UTC date time string (ISO8601). After this date, the test will be automatically deleted. (Min=24 hrs, Max=2 years) e.g.: 2025-12-31T23:59:59Z (Default: Expires 1 year from creation date.: `2027-12-22T11:12:03.357Z`) (string),
   * `--cookie-jar`: Set cookies by specifying a path to a Netscape formatted cookie jar file.,
   * `--headers`: Set HTTP headers by providing a path to a JSON file or a valid JSON key-value pairs.,
   * `--blockedHosts`: Block hosts by providing a comma-separated list, a path to a JSON file, or a valid JSON array. Supports wildcards (e.g., "*.example.com").,
@@ -461,6 +461,49 @@ Flags:
 ### calibre test show <uuid>
 
 See the results of a Single Page Test (also as outputted by the test create command).
+
+Flags:
+ 
+  * `--json`: Outputs the results of the command in JSON format.,
+  * `--markdown`: Outputs the results of the command in Markdown format.
+
+
+### calibre flow create <steps> [options]
+
+Run a Flow Test. Steps are a path to a JSON file or a JSON array. Exits with code 1 when a run fails.
+
+Flags:
+ 
+  * `--name`: Name the Flow Test. (string),
+  * `--runs`: Set how many times to run the test, from 1 to 5 (default: 1). Each run uses one test from your plan. (number),
+  * `--url`: Set the URL being tested. Optional when the first step is navigate. (string),
+  * `--device`: Choose the emulated test device.,
+  * `--location`: Choose the location for the test.,
+  * `--connection`: Choose the emulated network connection speed.,
+  * `--expiresAt`: Set a future UTC date time string (ISO8601). After this date, the test will be automatically deleted. (Min=24 hrs, Max=2 years) e.g.: 2025-12-31T23:59:59Z (Default: Expires 1 year from creation date.: `2027-12-22T11:12:03.357Z`) (string),
+  * `--cookie-jar`: Set cookies by specifying a path to a Netscape formatted cookie jar file.,
+  * `--headers`: Set HTTP headers by providing a path to a JSON file or a valid JSON key-value pairs.,
+  * `--blockedHosts`: Block hosts by providing a comma-separated list, a path to a JSON file, or a valid JSON array. Supports wildcards (e.g., "*.example.com").,
+  * `--private`: Only members of your Calibre organisation can access the results. Use --no-private to turn off. (boolean),
+  * `--json`: Outputs the results of the command in JSON format.,
+  * `--markdown`: Outputs the results of the command in Markdown format.,
+  * `--waitForTest`: Wait for the test to complete, then show the results. (boolean)
+
+
+### calibre flow list [options]
+
+List recent Flow Tests.
+
+Flags:
+ 
+  * `--count`: The number of items to return (default: 25, maximum: 500). (default: `25`),
+  * `--cursor`: The cursor to fetch records after,
+  * `--json`: Outputs the results of the command in JSON format.
+
+
+### calibre flow show <uuid>
+
+See the status and results of a Flow Test.
 
 Flags:
  

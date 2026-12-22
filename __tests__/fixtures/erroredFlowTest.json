@@ -1,0 +1,193 @@
+{
+  "data": {
+    "createFlowTest": {
+      "uuid": "b1f7c0de-0000-4000-8000-000000000001",
+      "name": "Open menu",
+      "url": "https://example.com/",
+      "status": "scheduled"
+    },
+    "organisation": {
+      "singlePageTest": null,
+      "flowTest": {
+        "steps": [
+          {
+            "action": "navigate",
+            "name": "Home",
+            "measure": true,
+            "timeout": null,
+            "url": "https://example.com/",
+            "selector": null,
+            "value": null,
+            "secret": null,
+            "key": null,
+            "modifiers": null,
+            "waitFor": null,
+            "condition": null,
+            "seconds": null
+          },
+          {
+            "action": "click",
+            "name": "Open menu",
+            "measure": true,
+            "timeout": null,
+            "url": null,
+            "selector": "#menu",
+            "value": null,
+            "secret": null,
+            "key": null,
+            "modifiers": null,
+            "waitFor": null,
+            "condition": null,
+            "seconds": null
+          },
+          {
+            "action": "fill",
+            "name": "Email",
+            "measure": true,
+            "timeout": null,
+            "url": null,
+            "selector": "#email",
+            "value": null,
+            "secret": true,
+            "key": null,
+            "modifiers": null,
+            "waitFor": null,
+            "condition": null,
+            "seconds": null
+          }
+        ],
+        "uuid": "b1f7c0de-0000-4000-8000-000000000001",
+        "name": "Open menu",
+        "url": "https://example.com/",
+        "isPrivate": false,
+        "createdAt": "2026-12-22T00:00:00Z",
+        "device": {
+          "title": "Chrome Desktop"
+        },
+        "connection": null,
+        "location": {
+          "name": "Sydney, Australia",
+          "emoji": "🇦🇺"
+        },
+        "status": "errored",
+        "metrics": [
+          {
+            "index": 0,
+            "action": "navigate",
+            "name": "Home",
+            "metrics": [
+              {
+                "name": "largest_contentful_paint",
+                "median": null,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 1400
+                  }
+                ]
+              },
+              {
+                "name": "cumulative-layout-shift",
+                "median": null,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 123.4
+                  }
+                ]
+              },
+              {
+                "name": "total-blocking-time",
+                "median": null,
+                "values": [
+                  {
+                    "runUuid": "run-1",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "runs": [
+          {
+            "uuid": "run-1",
+            "status": "errored",
+            "videoURL": null,
+            "harURL": null,
+            "error": {
+              "code": "SCRIPT_STEP_FAILED",
+              "message": "Step 2 (click \"#menu\") failed: timed out after 10000ms"
+            },
+            "steps": [
+              {
+                "index": 0,
+                "action": "navigate",
+                "name": "Home",
+                "url": "https://example.com/",
+                "status": "success",
+                "measured": true,
+                "startTime": 0,
+                "endTime": 800,
+                "error": null,
+                "measurementError": null,
+                "metrics": [
+                  {
+                    "name": "largest_contentful_paint",
+                    "value": 1400
+                  },
+                  {
+                    "name": "cumulative-layout-shift",
+                    "value": 123.4
+                  },
+                  {
+                    "name": "total-blocking-time",
+                    "value": 0
+                  }
+                ],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-0.webp",
+                "lighthouseURL": "https://assets.example.com/step-0.json"
+              },
+              {
+                "index": 1,
+                "action": "click",
+                "name": "Open menu",
+                "url": "https://example.com/",
+                "status": "failed",
+                "measured": true,
+                "startTime": 1000,
+                "endTime": 1800,
+                "error": {
+                  "code": "SCRIPT_STEP_FAILED",
+                  "message": "Step 2 (click \"#menu\") failed: timed out after 10000ms"
+                },
+                "measurementError": null,
+                "metrics": [],
+                "interaction": null,
+                "screenshotURL": "https://assets.example.com/step-1.webp",
+                "lighthouseURL": null
+              },
+              {
+                "index": 2,
+                "action": "fill",
+                "name": "Email",
+                "url": null,
+                "status": "skipped",
+                "measured": true,
+                "startTime": null,
+                "endTime": null,
+                "error": null,
+                "measurementError": null,
+                "metrics": [],
+                "interaction": null,
+                "screenshotURL": null,
+                "lighthouseURL": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

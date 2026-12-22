@@ -10,6 +10,7 @@ Each example is an executable script, eg: `./examples/bash/create-test.sh`.
 ### Available examples
 
 - **[create-test.sh](create-test.sh)** - Creates a one-off test for a given URL
+- **[create-flow-test.sh](create-flow-test.sh)** - Runs a Flow Test from a JSON file of steps
 - **[get-agent-ip-address.sh](get-agent-ip-address.sh)** - Gets the IP address of a Calibre test agent
 - **[crux-summary.sh](crux-summary.sh)** - Fetches Chrome UX Report summary and Core Web Vitals assessment
 - **[rum-pages.sh](rum-pages.sh)** - Fetches RUM page-level breakdown

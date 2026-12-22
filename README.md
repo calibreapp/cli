@@ -53,6 +53,7 @@ Or alternately, set [`CALIBRE_API_TOKEN` environment variable](https://calibreap
 - **Three data sources**. Synthetic (Lighthouse testing), Chrome UX Report (CrUX), and Real User Metrics (RUM).
 - **Manage performance with a single command**. Retrieve all speed data and manage your Synthetic testing settings.
 - **Run [Single Page Tests](https://calibreapp.com/docs/automation/single-page-tests)**. Create one-off tests privately or share them with your team.
+- **Run Flow Tests**. Script a user flow and measure each step, including Interaction to Next Paint (INP).
 - **Monitor speed across deploys**. Track performance between deploys and mark them on your charts.
 - **Real User Metrics**. View live visitor data, page-level breakdowns, and historical trends.
 - **Chrome UX Report data**. Access origin-level and URL-specific CrUX data directly from the CLI.

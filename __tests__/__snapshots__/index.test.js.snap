@@ -26,6 +26,12 @@ exports[`Index should be able to resolve the same dependencies 1`] = `
   "Device": {
     "list": [Function],
   },
+  "FlowTest": {
+    "create": [Function],
+    "getList": [Function],
+    "getTestByUuid": [Function],
+    "waitForTest": [Function],
+  },
   "GraphQL": {
     "request": [Function],
   },
